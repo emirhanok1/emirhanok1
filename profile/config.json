@@ -1,0 +1,66 @@
+{
+  "username": "emirhanok1",
+  "name": "EMIRHAN",
+  "role": "Full-stack developer building web apps & ML projects",
+  "location": "Türkiye",
+  "about": [
+    { "text": "building: earthquake damage detection from optical + SAR satellite images", "date": "now" },
+    { "text": "interned in defense-industry software: access control, QR check-in, SQL fixes", "date": "Aug 2026" },
+    { "text": "launched a law office site with a 6-module CMS and 3 legal calculators", "date": "2026" },
+    { "text": "scraped ~70,000 food products with an async Playwright pipeline", "date": "2026" },
+    { "text": "delivered the website of a 19-branch supermarket chain", "date": "freelance" },
+    { "text": "init: Information Systems Engineering, Kocaeli University", "date": "2023" }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "Typescript" },
+    { "name": "JavaScript", "icon": "Javascript" },
+    { "name": "Python", "icon": "Python" },
+    { "name": "Java", "icon": "Openjdk" },
+    { "name": "C#", "text": "C#" },
+    { "name": "PHP", "icon": "Php" },
+    { "name": "Next.js", "icon": "Nextdotjs" },
+    { "name": "React", "icon": "React" },
+    { "name": "Node.js", "icon": "Nodedotjs" },
+    { "name": "FastAPI", "icon": "Fastapi" },
+    { "name": "Spring Boot", "icon": "Springboot" },
+    { "name": "Laravel", "icon": "Laravel" },
+    { "name": "PostgreSQL", "icon": "Postgresql" },
+    { "name": "Supabase", "icon": "Supabase" },
+    { "name": "MongoDB", "icon": "Mongodb" },
+    { "name": "Docker", "icon": "Docker" }
+  ],
+  "projects": [
+    {
+      "name": "BRIGHT Damage Detection",
+      "description": "Satellite building-damage detection for the 2023 Türkiye earthquake with active learning.",
+      "language": "Python",
+      "tags": ["remote-sensing", "active-learning", "private"]
+    },
+    {
+      "name": "Türkiye Inflation Nowcast",
+      "description": "Estimates monthly inflation before the official release from survey, market and text data.",
+      "language": "Python",
+      "tags": ["multimodal", "time-series", "private"]
+    },
+    {
+      "name": "Explainable Anomaly Detection",
+      "url": "https://github.com/emirhanok1/explainable-anomaly-detection",
+      "description": "LSTM, GRU and 1D-CNN vs. explainable probabilistic automata on water-system sensors.",
+      "language": "Python",
+      "tags": ["deep-learning", "time-series", "xai"]
+    },
+    {
+      "name": "Aybimas AVM",
+      "url": "https://aybimas.com",
+      "description": "Live client work: corporate website of a 19-branch supermarket chain.",
+      "language": "JavaScript",
+      "tags": ["freelance", "live", "vercel"]
+    }
+  ],
+  "links": [
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/emirhan-oktay", "icon": "linkedin" },
+    { "name": "All repositories", "url": "https://github.com/emirhanok1?tab=repositories", "icon": "github" }
+  ],
+  "ignoreLanguages": ["Jupyter Notebook"],
+  "ignoreRepos": ["hukuk-burosu-web-sitesi", "oktay-hukuk-burosu"]
+}
