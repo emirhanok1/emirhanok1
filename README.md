@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-<a href="https://www.linkedin.com/in/emirhan-oktay"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="49%" alt="LinkedIn"></picture></a>
+<a href="https://www.linkedin.com/in/emirhan-oktay-573366341/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="49%" alt="LinkedIn"></picture></a>
 <a href="https://github.com/emirhanok1?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="49%" alt="All repositories"></picture></a>
 </p>
 
