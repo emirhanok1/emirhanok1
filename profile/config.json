@@ -51,9 +51,9 @@
       "tags": ["derin-öğrenme", "zaman-serisi", "xai"]
     },
     {
-      "name": "Aybimas AVM",
+      "name": "Aybimaş AVM",
       "url": "https://aybimas.com",
-      "description": "Yayındaki müşteri işi: 19 şubeli market zincirinin kurumsal web sitesi.",
+      "description": "19 şubeli market zinciri için şube, kariyer ve başvuru formlu kurumsal web sitesi.",
       "language": "JavaScript",
       "tags": ["freelance", "yayında", "vercel"]
     }
