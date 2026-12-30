@@ -30,7 +30,7 @@
 
 <p align="center">
 <a href="https://github.com/emirhanok1/explainable-anomaly-detection"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="Açıklanabilir Anomali Tespiti: Su sistemi sensörlerinde derin öğrenme ile açıklanabilir otomata modelinin kıyası."></picture></a>
-<a href="https://aybimas.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Aybimas AVM: Yayındaki müşteri işi: 19 şubeli market zincirinin kurumsal web sitesi."></picture></a>
+<a href="https://aybimas.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Aybimaş AVM: 19 şubeli market zinciri için şube, kariyer ve başvuru formlu kurumsal web sitesi."></picture></a>
 </p>
 
 <p align="center">
