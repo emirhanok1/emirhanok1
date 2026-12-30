@@ -11,9 +11,11 @@ const portrait = await json('portrait.json');
 const real = await json('data/github.json').catch(() => null);
 const data = real ?? sampleData();
 
-const fontFile = (weight) =>
-  readFile(new URL(`../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${weight}-normal.woff2`, dir));
-const fonts = { 400: await fontFile(400), 700: await fontFile(700) };
+// latin-ext holds the Turkish letters (ğ, ş, İ) that the latin file lacks.
+const fontFile = (subset, weight) =>
+  readFile(new URL(`../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-${subset}-${weight}-normal.woff2`, dir));
+const fonts = {};
+for (const weight of [400, 700]) fonts[weight] = { J: await fontFile('latin', weight), K: await fontFile('latin-ext', weight) };
 
 const THEMES = {
   light: {
@@ -37,6 +39,7 @@ const GLYPHS = {
   I: [14, 4, 4, 4, 4, 4, 14], M: [17, 27, 21, 21, 17, 17, 17], N: [17, 25, 21, 19, 17, 17, 17],
   R: [30, 17, 17, 30, 20, 18, 17],
 };
+GLYPHS['İ'] = GLYPHS.I; // its dot is drawn two rows above the letter
 
 const LOOP = 13; // seconds
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -95,7 +98,7 @@ for (const day of days) {
 const activeDays = days.filter((d) => d.count).length;
 
 async function svg(t, width, height, label, body, sampled = false) {
-  if (sampled && !real) body += text(width - 32, 42, 14, t.dim, 'Sample data', { anchor: 'end' });
+  if (sampled && !real) body += text(width - 32, 42, 14, t.dim, 'Örnek veri', { anchor: 'end' });
   const faces = [];
   for (const weight of [400, 700]) {
     const used = [...body.matchAll(/<text([^>]*)>([^<]*)</g)]
@@ -103,10 +106,14 @@ async function svg(t, width, height, label, body, sampled = false) {
       .map((m) => m[2]).join('');
     if (!used) continue;
     const chars = used.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
-    const font = await subsetFont(fonts[weight], chars, { targetFormat: 'woff2' });
-    faces.push(`@font-face{font-family:J;font-weight:${weight};src:url(data:font/woff2;base64,${font.toString('base64')})}`);
+    for (const [family, file] of Object.entries(fonts[weight])) {
+      const wanted = family === 'J' ? chars : chars.replace(/[\u0000-\u00ff]/g, '');
+      if (!wanted) continue;
+      const font = await subsetFont(file, wanted, { targetFormat: 'woff2' });
+      faces.push(`@font-face{font-family:${family};font-weight:${weight};src:url(data:font/woff2;base64,${font.toString('base64')})}`);
+    }
   }
-  const style = `${faces.join('')}text{font-family:J,monospace;white-space:pre}
+  const style = `${faces.join('')}text{font-family:J,K,monospace;white-space:pre}
 @media(prefers-reduced-motion:no-preference){
 .fade,.pop,.drop,.flip,.draw,.sweep{animation:${LOOP}s ease-out infinite backwards}
 .pop,.flip{transform-box:fill-box;transform-origin:center}.draw{transform-box:fill-box;transform-origin:top}
@@ -146,6 +153,7 @@ function header(t) {
   [...config.name].forEach((letter, l) => GLYPHS[letter].forEach((bits, y) => {
     for (let x = 0; x < 5; x++) if (bits & (16 >> x)) lit[2 + l * 6 + x].push(2 + y);
   }));
+  [...config.name].forEach((letter, l) => letter === 'İ' && lit[4 + l * 6].push(0));
   const square = (x, y, fill) => rect(424 + x * step, 52 + y * step, step - 3, step - 3, fill, 3);
   let clip = '';
   for (let x = 0; x < columns; x++) {
@@ -172,7 +180,7 @@ function about(t) {
   const top = 88;
   const gap = 42;
   const last = config.about.length - 1;
-  let body = heading(t, 'about', 'git log --graph');
+  let body = heading(t, 'hakkımda', 'git log --graph');
   body += `<rect class="draw" x="45" y="${top}" width="3" height="${last * gap}" fill="${t.accent}"/>`;
   config.about.forEach((line, i) => {
     const y = top + i * gap;
@@ -187,7 +195,7 @@ function about(t) {
     row += text(x, y + 7, 19, t.text, line.text) + text(1248, y + 7, 17, t.dim, line.date, { anchor: 'end' });
     body += anim('fade', 0.2 + i * 0.32, row);
   });
-  return svg(t, 1280, top + last * gap + 44, `About: ${config.about.map((l) => l.text).join('; ')}`, body);
+  return svg(t, 1280, top + last * gap + 44, `Hakkımda: ${config.about.map((l) => l.text).join('; ')}`, body);
 }
 
 function luminance(hex) {
@@ -197,7 +205,7 @@ function luminance(hex) {
 
 function stack(t, theme) {
   const pitch = 1230 / 8;
-  let body = heading(t, 'stack', `ls ~/stack | wc -l  ${config.stack.length}`);
+  let body = heading(t, 'teknolojiler', `ls ~/stack | wc -l  ${config.stack.length}`);
   config.stack.forEach((tool, i) => {
     const x = 32 + (i % 8) * pitch;
     const y = 66 + Math.floor(i / 8) * 144;
@@ -212,13 +220,13 @@ function stack(t, theme) {
     tile += text(center, y + 108, 16, t.text, tool.name, { bold: true, anchor: 'middle' });
     body += anim('flip', 0.1 + i * 0.1, tile);
   });
-  return svg(t, 1280, 66 + Math.ceil(config.stack.length / 8) * 144 + 18, `Stack: ${config.stack.map((s) => s.name).join(', ')}`, body);
+  return svg(t, 1280, 66 + Math.ceil(config.stack.length / 8) * 144 + 18, `Teknolojiler: ${config.stack.map((s) => s.name).join(', ')}`, body);
 }
 
 function stats(t) {
-  const values = [['contribs', data.total], ['active days', activeDays], ['best streak', longest.length], ['repos', data.repos]];
+  const values = [['katkı', data.total], ['aktif gün', activeDays], ['en uzun seri', longest.length], ['repo', data.repos]];
   const max = Math.log(Math.max(...values.map((v) => v[1])) + 1);
-  let body = heading(t, 'stats', 'last 12 months');
+  let body = heading(t, 'istatistikler', 'son 12 ay');
   values.forEach(([label, value], i) => {
     const x = 42 + i * 145;
     const blocks = value ? Math.max(1, Math.round((Math.log(value + 1) / max) * 10)) : 0;
@@ -229,7 +237,7 @@ function stats(t) {
     body += anim('fade', 1.2 + i * 0.12, text(x + 55, 314 - blocks * 22 + 18, 25, t.text, value, { bold: true, anchor: 'middle' }));
     body += text(x + 55, 374, 15, t.dim, label, { anchor: 'middle' });
   });
-  return svg(t, 630, 400, `Last 12 months: ${values.map((v) => v.join(' ')).join(', ')}`, body, true);
+  return svg(t, 630, 400, `Son 12 ay: ${values.map((v) => v.join(' ')).join(', ')}`, body, true);
 }
 
 function languages(t) {
@@ -237,29 +245,29 @@ function languages(t) {
   const total = sorted.reduce((sum, l) => sum + l[1], 0);
   const top = sorted.slice(0, 5);
   const rest = total - top.reduce((sum, l) => sum + l[1], 0);
-  if (rest) top.push(['Other', rest]);
+  if (rest) top.push(['Diğer', rest]);
   // Largest remainder, so the squares always add up to 100.
   const shares = top.map(([name, size], i) => ({ name, i, exact: (size / total) * 100, squares: Math.floor((size / total) * 100) }));
   const missing = 100 - shares.reduce((sum, s) => sum + s.squares, 0);
   [...shares].sort((a, b) => b.exact - b.squares - (a.exact - a.squares)).slice(0, missing).forEach((s) => s.squares++);
 
-  let body = heading(t, 'languages', '1 square = 1%');
+  let body = heading(t, 'diller', '1 kare = %1');
   const cells = shares.flatMap((s) => Array(s.squares).fill(t.langs[s.i]));
   cells.forEach((fill, i) => {
     body += anim('pop', 0.1 + i * 0.022, rect(36 + (i % 10) * 30, 74 + Math.floor(i / 10) * 30, 26, 26, fill, 5));
   });
   shares.forEach((s, i) => {
     const y = 104 + i * 46;
-    body += anim('fade', 0.3 + i * 0.3, rect(372, y - 14, 17, 17, t.langs[i], 4) + text(402, y, 18, t.text, s.name) + text(598, y, 18, t.dim, `${s.squares}%`, { anchor: 'end' }));
+    body += anim('fade', 0.3 + i * 0.3, rect(372, y - 14, 17, 17, t.langs[i], 4) + text(402, y, 18, t.text, s.name) + text(598, y, 18, t.dim, `%${s.squares}`, { anchor: 'end' }));
   });
-  return svg(t, 630, 400, `Languages: ${shares.map((s) => `${s.name} ${s.squares}%`).join(', ')}`, body, true);
+  return svg(t, 630, 400, `Diller: ${shares.map((s) => `${s.name} %${s.squares}`).join(', ')}`, body, true);
 }
 
 function streak(t) {
   const inStreak = new Map(longest.map((d, i) => [d.date, i]));
   const pitch = 17.4;
   const level = (count) => (count === 0 ? 0 : count < 3 ? 1 : count < 7 ? 2 : 3);
-  let body = heading(t, 'streak', 'a year of contributions');
+  let body = heading(t, 'seri', 'bir yıllık katkı');
   let highlight = '';
   data.weeks.forEach((week, w) => {
     let column = '';
@@ -271,17 +279,17 @@ function streak(t) {
     body += anim('fade', w * 0.03, column);
   });
   body += highlight;
-  const format = (date) => new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const format = (date) => new Date(date).toLocaleDateString('tr-TR', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const range = longest.length ? `${format(longest[0].date)} - ${format(longest.at(-1).date)}` : '';
-  [[data.total, 'contributions', 'last 12 months'], [longest.length, 'day best streak', range]].forEach(([value, label, note], i) => {
+  [[data.total, 'katkı', 'son 12 ay'], [longest.length, 'günlük en uzun seri', range]].forEach(([value, label, note], i) => {
     const y = 104 + i * 68;
     const x = 1004 + String(value).length * 21.6 + 14;
     body += anim('fade', 1.6 + i * 0.4, text(1004, y, 36, t.accent, value, { bold: true }) + text(x, y - 13, 16, t.text, label) + text(x, y + 7, 14, t.dim, note));
   });
-  return svg(t, 1280, 224, `${data.total} contributions in the last year, longest streak ${longest.length} days`, body, true);
+  return svg(t, 1280, 224, `Son bir yılda ${data.total} katkı, en uzun seri ${longest.length} gün`, body, true);
 }
 
-const projectsHeading = (t) => svg(t, 1280, 70, 'Projects', heading(t, 'projects', 'ls ~/projects'));
+const projectsHeading = (t) => svg(t, 1280, 70, 'Projeler', heading(t, 'projeler', 'ls ~/projeler'));
 
 function project(t, p) {
   let body = anim('pop', 0.1, rect(32, 32, 18, 18, t.accent, 4)) + anim('fade', 0.2, text(64, 49, 23, t.text, p.name, { bold: true }));
@@ -310,7 +318,7 @@ function footer(t) {
     const at = [310 + i * 20, 29, 16, 16];
     body += rect(...at, t.levels[0], 4) + anim('pop', 0.4 + i * 0.07, rect(...at, t.accent, 4));
   }
-  return svg(t, 1280, 74, 'git push origin main: Everything up-to-date', body + anim('fade', 2.8, text(1248, 44, 18, t.dim, 'Everything up-to-date', { anchor: 'end' })));
+  return svg(t, 1280, 74, 'git push origin main: Her şey güncel', body + anim('fade', 2.8, text(1248, 44, 18, t.dim, 'Her şey güncel', { anchor: 'end' })));
 }
 
 const cards = { header, about, stack, stats, languages, streak, projects: projectsHeading, footer };
