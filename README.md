@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="BRIGHT Damage Detection: Satellite building-damage detection for the 2023 Türkiye earthquake with active learning."></picture>
+<a href="https://github.com/emirhanok1/bright-turkey-active-learning"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="BRIGHT Damage Detection: Satellite building-damage detection for the 2023 Türkiye earthquake with active learning."></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Türkiye Inflation Nowcast: Estimates monthly inflation before the official release from survey, market and text data."></picture>
 </p>
 
