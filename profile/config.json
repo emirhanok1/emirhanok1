@@ -32,9 +32,10 @@
   "projects": [
     {
       "name": "BRIGHT Damage Detection",
+      "url": "https://github.com/emirhanok1/bright-turkey-active-learning",
       "description": "Satellite building-damage detection for the 2023 Türkiye earthquake with active learning.",
       "language": "Python",
-      "tags": ["remote-sensing", "active-learning", "private"]
+      "tags": ["remote-sensing", "active-learning"]
     },
     {
       "name": "Türkiye Inflation Nowcast",
