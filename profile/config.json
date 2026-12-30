@@ -59,7 +59,7 @@
     }
   ],
   "links": [
-    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/emirhan-oktay", "icon": "linkedin" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/emirhan-oktay-573366341/", "icon": "linkedin" },
     { "name": "All repositories", "url": "https://github.com/emirhanok1?tab=repositories", "icon": "github" }
   ],
   "ignoreLanguages": ["Jupyter Notebook"],
