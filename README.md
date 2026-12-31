@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Son 12 ay: katkı 500, aktif gün 72, en uzun seri 5, repo 7"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Diller: Python %53, Blade %20, PHP %11, Java %10, HTML %5, Diğer %1"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Son 12 ay: katkı 509, aktif gün 73, en uzun seri 5, repo 7"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Diller: Python %55, Blade %20, PHP %11, Java %10, HTML %3, Diğer %1"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Son bir yılda 500 katkı, en uzun seri 5 gün"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Son bir yılda 509 katkı, en uzun seri 5 gün"></picture>
 </p>
 
 <p align="center">
